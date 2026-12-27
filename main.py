@@ -234,7 +234,9 @@ def render_video(content, audio_path, out_path, timings):
     duration = audio.duration + 0.3
 
     n_img = max(1, math.ceil(duration / SECONDS_PER_IMAGE))
-    queries = [content["topic"]] + [str(t) for t in content["tags"][:4]] + ["dark mystery"]
+    queries = content.get("image_queries") or (
+        [content["topic"]] + [str(t) for t in content["tags"][:4]] + ["dark mystery"]
+    )
     images = fetch_images(queries, n_img)
     seg = duration / n_img
     captions = build_captions(content["script"], audio.duration, timings)
